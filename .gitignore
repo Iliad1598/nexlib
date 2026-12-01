@@ -1,0 +1,30 @@
+# =============================================================================
+#  nexlib — .gitignore
+#  Author : Majid Mousavian Nezhadsadeghi
+#  Project: nexlib (local RAG library assistant)
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Application data (per user machine - never commit)
+settings.json
+RagData/
+logs/
+*.log
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Packaging
+build/
+dist/
+*.zip

@@ -1,0 +1,16 @@
+# =============================================================================
+#  nexlib — requirements.txt
+#  Python dependencies for the nexlib desktop application.
+#
+#  Author : Majid Mousavian Nezhadsadeghi
+#  Project: nexlib (local RAG library assistant)
+# =============================================================================
+
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2
+PyMuPDF>=1.24.0
+chromadb>=0.4.22
+ollama>=0.3.0
+langchain-text-splitters>=0.2.0
+pygments>=2.17.0
+requests>=2.31.0

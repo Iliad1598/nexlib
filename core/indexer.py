@@ -49,7 +49,7 @@ def process_book(
     """Index one book end-to-end.
 
     Uses three on-disk artifacts per book inside ``data_dir``:
-    ``extracted-text/<stem>.json`` (page text), ``chunks/<stem>.json"
+    ``extracted-text/<stem>.json`` (page text), ``chunks/<stem>.json``
     (chunk cache) and ``chunks/<stem>.done`` (success marker). Corrupted
     caches are detected and rebuilt automatically.
 

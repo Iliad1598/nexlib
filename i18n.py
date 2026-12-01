@@ -125,7 +125,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "startup_error_title": "خطای راه‌اندازی",
         "bad_library_path_msg": (
             "دسترسی به مسیر کتابخانه ممکن نشد:\n{path}\n\n"
-            "مسیر را در فایل settings.json اصلاح کنید یا پوشه را بسازید, "
+            "مسیر را در فایل settings.json اصلاح کنید یا پوشه را بسازید، "
             "سپس برنامه را دوباره اجرا کنید.\n\nجزئیات فنی:\n{err}"
         ),
 

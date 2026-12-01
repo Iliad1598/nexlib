@@ -28,7 +28,7 @@ _TITLE_MAX_CHARS = 30
 
 
 class ChatManager:
-    """Create, list, load and delete chats stored under ``<data_dir>/chats"."""
+    """Create, list, load and delete chats stored under ``<data_dir>/chats``."""
 
     def __init__(self, data_dir: Path):
         self.chats_dir = data_dir / "chats"

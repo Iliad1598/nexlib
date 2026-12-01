@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # =============================================================================
 #  nexlib — core/db_sync.py
-#  Lightweight database maintenance: removes leftover ``*.tmp"" files from
+#  Lightweight database maintenance: removes leftover ``*.tmp`` files from
 #  the cache folders so an interrupted write can never crash the app.
 #
 #  Author : Majid Mousavian Nezhadsadeghi
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 def sync_database(data_dir: Path) -> dict[str, int]:
-    """Delete leftover ``*.tmp"" files from the cache directories.
+    """Delete leftover ``*.tmp`` files from the cache directories.
 
     Only temporary files are touched; JSON caches and the vector database
     itself are never modified.

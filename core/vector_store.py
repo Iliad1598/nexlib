@@ -2,8 +2,8 @@
 # =============================================================================
 #  nexlib — core/vector_store.py
 #  ChromaDB vector store wrapper: thread-safe singleton client, batched
-#  Ollama embeddings over HTTP (batch /api/embed with keep-alive, legacy
-#  fallback), a server health-check helper and batched idempotent upsert
+#  Ollama embeddings over HTTP (``/api/embed`` with keep-alive, legacy
+#  fallback), a server health-check helper and batched idempotent ``upsert``
 #  writes with fail-fast semantics.
 #
 #  Author : Majid Mousavian Nezhadsadeghi
@@ -42,13 +42,13 @@ class EmbeddingError(RuntimeError):
 def check_ollama(base_url: str, embedding_model: str, timeout: float = 4.0) -> tuple[str, str]:
     """Verify the Ollama server and the embedding model availability.
 
-    Returns a ``(status, detail)`` tuple where ``status`` is one of:
+    Returns ``(status, detail)`` where ``status`` is one of:
 
-    - ok             — server reachable and the model is installed;
-    - server_down    — server unreachable (Ollama not running / wrong URL);
-    - model_missing  — server reachable but the model is not installed.
+    - ``"ok""            — server reachable and the model is installed;
+    - ``"server_down""   — server unreachable (Ollama not running / wrong URL);
+    - ``"model_missing"" — server reachable but the model is not installed.
 
-    ``detail`` carries the error text for server_down and the
+    ``detail`` carries the error text for ``server_down`` and the
     comma-separated list of installed models otherwise, so callers can show
     an actionable message.
     """
@@ -156,12 +156,12 @@ class VectorStore:
 
         Failure policy (deliberate):
 
-        - connection refused / DNS failure -> immediate :class:`EmbeddingError`.
+        - connection refused / DNS failure → immediate :class:`EmbeddingError`.
           The server is down; retrying hundreds of chunks would only waste
           minutes and hide the real problem from the user.
-        - read timeout / HTTP 5xx -> one retry (transient hiccups), then
+        - read timeout / HTTP 5xx → one retry (transient hiccups), then
           :class:`EmbeddingError`.
-        - HTTP 404 with "model not found" -> :class:`EmbeddingError` carrying
+        - HTTP 404 with "model not found" → :class:`EmbeddingError` carrying
           the exact ``ollama pull`` command the user must run.
         """
         if not texts:

@@ -34,10 +34,10 @@ class Retriever:
     def _build_where(mode: str, chat_id: str | None) -> dict:
         """Translate the answer mode into a ChromaDB metadata filter.
 
-        Books mode    -> only indexed book chunks.
-        Attachments   -> only the current chat's attachment chunks.
-        Both mode     -> books plus the current chat's attachments.
-        Any other mode (e.g. model mode, which never searches) falls back to
+        ``books``        -> only indexed book chunks.
+        ``attachments``  -> only the current chat's attachment chunks.
+        ``both``         -> books plus the current chat's attachments.
+        Any other mode (e.g. ``model``, which never searches) falls back to
         the books-only filter.
         """
         if mode == "attachments":
@@ -77,7 +77,7 @@ class Retriever:
             chunks: list[dict] = []
             for i, document in enumerate(documents):
                 meta = metadatas[i] if i < len(metadatas) else {}
-                # Book chunks carry the book_name; attachment chunks carry file_name.
+                # Book chunks carry ``book_name``; attachment chunks carry ``file_name``.
                 name = meta.get("book_name") or meta.get("file_name", "Unknown")
                 chunks.append({
                     "text": document,

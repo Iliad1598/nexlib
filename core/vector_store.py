@@ -44,9 +44,9 @@ def check_ollama(base_url: str, embedding_model: str, timeout: float = 4.0) -> t
 
     Returns ``(status, detail)`` where ``status`` is one of:
 
-    - ``"ok""            — server reachable and the model is installed;
-    - ``"server_down""   — server unreachable (Ollama not running / wrong URL);
-    - ``"model_missing"" — server reachable but the model is not installed.
+    - ``"ok"\u0060\u0060            — server reachable and the model is installed;
+    - ``"server_down"\u0060\u0060   — server unreachable (Ollama not running / wrong URL);
+    - ``"model_missing"\u0060\u0060 — server reachable but the model is not installed.
 
     ``detail`` carries the error text for ``server_down`` and the
     comma-separated list of installed models otherwise, so callers can show
